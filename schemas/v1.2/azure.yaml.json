@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "$id": "https://raw.githubusercontent.com/jongio/azd-extensions/main/schemas/v1.2/azure.yaml.json",
   "title": "Azure Developer CLI and extensions compatibility schema v1.2",
-  "description": "Released azd 1.31.2 with azd-app v1.1 validation compatibility and the pinned strict azd-promote contract. Runtime selection is unchanged.",
+  "description": "Released azd 1.31.2 with azd-app v1.1 validation compatibility and the pinned strict promotion contract. Runtime selection is unchanged.",
   "type": "object",
   "required": [
     "name"

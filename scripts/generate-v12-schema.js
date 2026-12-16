@@ -28,7 +28,7 @@ function write(path, content) {
 }
 
 function source(repo, commit, path) {
-  const local = `sources/${repo.split('/')[1]}/${path}${path.endsWith('.test.js') ? '.txt' : ''}`;
+  const local = `sources/${repo.split('/')[1]}/${path}`;
   const target = resolve(directory, ...local.split('/'));
   let bytes;
   if (download || (integrate && !manifest.some((entry) => entry.repo === repo && entry.commit === commit && entry.path === path))) {
@@ -154,7 +154,7 @@ upstream.properties.promote = { $ref: fragmentId };
 upstream.properties.name.description = candidate.properties.name.description;
 upstream.$id = `${canonical}azure.yaml.json`;
 upstream.title = 'Azure Developer CLI and extensions compatibility schema v1.2';
-upstream.description = 'Released azd 1.31.2 with azd-app v1.1 validation compatibility and the pinned strict azd-promote contract. Runtime selection is unchanged.';
+upstream.description = 'Released azd 1.31.2 with azd-app v1.1 validation compatibility and the pinned strict promotion contract. Runtime selection is unchanged.';
 write(resolve(directory, 'azure.yaml.json'), upstream);
 
 const fixturePaths = download
@@ -164,45 +164,4 @@ const fixturePaths = download
 for (const path of fixturePaths) {
   write(resolve(directory, 'fixtures', 'promote', ...path.split('/').slice(4)), source('jongio/azd-extensions', promoteCommit, path));
 }
-const specPath = 'docs/specs/azd-promote-schema-1.2-overhaul/spec.md';
-const spec = source('jongio/azd-extensions', promoteCommit, specPath);
-const integratedSpec = spec
-  .replace('exact contract without aliases because the current promote schema is\nunreleased.', 'exact contract without aliases. Replacing the publicly available experimental\npromote schema is an intentional compatibility change requested for this reconciliation.')
-  .replace('10. The promote contract is unreleased. Old spellings are rejected; there are no aliases,\n    deprecation windows, redirects, or compatibility parsing.', '10. The publicly available experimental promote contract is intentionally replaced.\n    Old spellings are rejected without aliases; consumers must migrate.')
-  .replace('**Compatibility:** no aliases because the promote contract is unreleased.', '**Compatibility:** intentionally replace public experimental promote acceptance without aliases; document migration.')
-  .replace('Existing experimental names and the stale v1.2 promote schema carry\n  no compatibility weight because the contract is unreleased. They are not\n  retained merely because code already exists.', 'Existing experimental names in the publicly available v1.2 schema carry\n  compatibility impact. Their removal is intentional and requires consumer\n  migration; native/app compatibility is preserved separately.')
-  .replace('public release.', 'publication of the reconciled contract.')
-  .replaceAll('unreleased experimental', 'previous experimental');
-write(resolve(root, ...specPath.split('/')), `> **Integration note:** This design is integrated from #167 at \`${promoteCommit}\`.
-> Its original statements that promote is unreleased describe that draft's historical
-> decision, not the publication status of the existing v1.2 URL. This reconciliation
-> intentionally replaces the publicly available experimental promote contract.
-> The aggregate now uses Draft 2019-09 and a generated strict Draft-07 promote
-> fragment, with real offline dependencies. Naming, property ownership, runtime
-> semantics, and the canonical example below remain the integrated contract.
-> See [the reconciled changelog](../../../schemas/v1.2/CHANGELOG.md) for compatibility,
-> source ownership, and overlap with #167. No runtime, default schema selection,
-> or release/registry changes are authorized by this integration.
-
-${integratedSpec}`);
-const originalTests = source('jongio/azd-extensions', promoteCommit, 'schemas/v1.2/promote-schema.test.js');
-const oldCompiler = `    const schema = await loadSchema()
-    const ajv = new Ajv({
-      allErrors: true,
-      strict: false,
-      loadSchema: async () => ({ type: 'object', additionalProperties: true }),
-    })
-    addFormats(ajv)
-    return ajv.compileAsync(schema)`;
-const oldLoader = `  return JSON.parse(await readFile(schemaPath, 'utf8'))`;
-if (!originalTests.includes(oldCompiler) || !originalTests.includes(oldLoader)) throw new Error('PR assertion adapter no longer matches audited source');
-const adaptedTests = originalTests
-  .replace("import Ajv from 'ajv'\nimport addFormats from 'ajv-formats'", "import { createSchemaValidator } from '../../scripts/lib/schema-validation.js'")
-  .replace(oldCompiler, `    const registry = createSchemaValidator(directory)
-    const schema = JSON.parse(await readFile(schemaPath, 'utf8'))
-    return registry.compile(schema)`)
-  .replace(oldLoader, `  const aggregate = JSON.parse(await readFile(schemaPath, 'utf8'))
-  const fragment = JSON.parse(await readFile(join(directory, 'promote.schema.json'), 'utf8'))
-  return { ...aggregate, definitions: { ...aggregate.definitions, ...fragment.definitions } }`);
-write(resolve(directory, 'promote-schema.test.js'), adaptedTests);
 if (download || integrate) write(manifestPath, manifest);

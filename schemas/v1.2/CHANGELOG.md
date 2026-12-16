@@ -70,7 +70,7 @@ experimental fields such as chain, protected, database, deploy, verify, purge,
 rollback, notifications and promote hooks are rejected rather than aliased.
 There is no independent authored promote.version. Runtime semantic checks
 (graph references, inheritance, normalized paths, expansion limits and
-case-insensitive header uniqueness) remain azd-promote responsibilities.
+case-insensitive header uniqueness) remain promotion runtime responsibilities.
 
 Newer stable commit `8c23c31c74f01ff3ef3e466ba505bb4f65604e0d` adds
 imagePassthrough and host/evaluation changes; these are deferred. Alpha-only
