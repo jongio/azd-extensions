@@ -1,4 +1,15 @@
-# azd-promote schema 1.2 naming overhaul design specification
+> **Integration note:** This design is integrated from #167 at `7dbee487cc96ad8650ce4c9285972b68b82775dc`.
+> Its original statements that promote is unreleased describe that draft's historical
+> decision, not the publication status of the existing v1.2 URL. This reconciliation
+> intentionally replaces the publicly available experimental promote contract.
+> The aggregate now uses Draft 2019-09 and a generated strict Draft-07 promote
+> fragment, with real offline dependencies. Naming, property ownership, runtime
+> semantics, and the canonical example below remain the integrated contract.
+> See [the reconciled changelog](../../../schemas/v1.2/CHANGELOG.md) for compatibility,
+> source ownership, and overlap with #167. No runtime, default schema selection,
+> or release/registry changes are authorized by this integration.
+
+# Promotion schema 1.2 naming overhaul design specification
 
 ## Objective
 
@@ -9,8 +20,8 @@ MCP tools, durable state, documentation, examples, and downstream consumers.
 
 The schema change is contract-first. It defines and validates the final public
 shape. Runtime implementations and downstream consumers must implement this
-exact contract without aliases because the current promote schema is
-unreleased.
+exact contract without aliases. Replacing the publicly available experimental
+promote schema is an intentional compatibility change requested for this reconciliation.
 
 The top-level `name` is the promotion identity. Authored promotion policy does
 not repeat project identity or select framework state paths. Git policy is
@@ -48,8 +59,8 @@ using the complete rule documented below.
 9. Environment-suffixed duplicate commands are consolidated when only target
    values differ. Commands are target-environment-driven by default and use
    invocation parameters for the varying values.
-10. The promote contract is unreleased. Old spellings are rejected; there are no aliases,
-    deprecation windows, redirects, or compatibility parsing.
+10. The publicly available experimental promote contract is intentionally replaced.
+    Old spellings are rejected without aliases; consumers must migrate.
 11. The authored `promote` object has no independent `version`. The
     `azure.yaml` `$schema` URI for v1.2 is the sole public contract version.
 12. Top-level `name` is the stable promotion identity. `promote.project` is not
@@ -92,7 +103,7 @@ using the complete rule documented below.
 - Add valid and invalid schema fixtures and executable AJV tests.
 - Update `schemas/v1.2/CHANGELOG.md`.
 - Add this design under
-  `docs/specs/azd-promote-schema-1.2-overhaul/spec.md`.
+  `docs/specs/schema-1.2-overhaul/spec.md`.
 - Keep all v1.0 and v1.1 schema content unchanged.
 
 ### Downstream runtime implementations
@@ -125,7 +136,7 @@ using the complete rule documented below.
 - No hosted deployment.
 - No staging or production mutation.
 - No credential changes.
-- No azd-promote runtime implementation.
+- No promotion runtime implementation.
 - No provider protocol implementation.
 - No downstream consumer changes.
 - No backward-compatible aliases for old experimental promote names.
@@ -253,7 +264,7 @@ All material choices are resolved by the user:
   operation that owns them.
 - **Provider behavior:** validation uses commands plus `deploy: false` rather
   than target `mode` or a fake deployment provider.
-- **Compatibility:** no aliases because the promote contract is unreleased.
+- **Compatibility:** intentionally replace public experimental promote acceptance without aliases; document migration.
 - **Versioning:** `$schema` v1.2 is the only authored version; durable records
   and API/event formats retain independent internal versions.
 
@@ -268,9 +279,9 @@ No further interview decision blocks the schema definition.
 - **Proportionality:** The schema describes capabilities the runtime already
   owns or has explicitly scheduled. It does not add plugin systems, factories,
   or speculative policy layers.
-- **Sunk-cost sniff:** Existing experimental names and the stale v1.2 promote schema carry
-  no compatibility weight because the contract is unreleased. They are not
-  retained merely because code already exists.
+- **Sunk-cost sniff:** Existing experimental names in the publicly available v1.2 schema carry
+  compatibility impact. Their removal is intentional and requires consumer
+  migration; native/app compatibility is preserved separately.
 
 ## Naming conventions
 
@@ -1150,7 +1161,7 @@ Internal storage directories follow the same model and remain compiler-owned:
 - Documentation contains one canonical schema 1.2 promote example.
 - The canonical full-contract fixture passes through the isolated AJV fixture
   compiler path.
-- `devx plan-check docs/specs/azd-promote-schema-1.2-overhaul/spec.md` passes.
+- `devx plan-check docs/specs/schema-1.2-overhaul/spec.md` passes.
 - `git diff --check` passes.
 - All repository tests, checks, and builds pass without warnings introduced by
   the change.
@@ -1171,7 +1182,7 @@ Internal storage directories follow the same model and remain compiler-owned:
 - Approvals and Git snapshots are inline, target `mode` is absent, and provider
   variants are strict.
 - The changelog states that the stale promote section is replaced before
-  public release.
+  publication of the reconciled contract.
 - The canonical example and fixtures use neutral public sample values.
 - Downstream implementation and adoption expectations are documented without
   repository-specific rollout status.

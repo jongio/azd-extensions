@@ -15,7 +15,7 @@ const specPath = join(
   '..',
   'docs',
   'specs',
-  'azd-promote-schema-1.2-overhaul',
+  'schema-1.2-overhaul',
   'spec.md'
 )
 

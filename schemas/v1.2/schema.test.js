@@ -32,6 +32,7 @@ describe('versioned compatibility contract', () => {
     verifySources(directory);
     execFileSync(process.execPath, ['scripts/generate-v12-schema.js', '--check']);
     expect(read('azure.yaml.json').$id).toBe('https://raw.githubusercontent.com/jongio/azd-extensions/main/schemas/v1.2/azure.yaml.json');
+    expect(read('azure.yaml.json').description).toContain('pinned strict promotion contract');
     expect(read('sources/azd-app/schemas/v1.1/azure.yaml.json').$id).toContain('azd-app');
   });
 

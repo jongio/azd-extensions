@@ -745,23 +745,5 @@
     "uri": "https://raw.githubusercontent.com/jongio/azd-extensions/7dbee487cc96ad8650ce4c9285972b68b82775dc/schemas/v1.2/fixtures/promote/valid/provider-types.yaml",
     "blob": "71b7edd95dd0e2871332593090ceee3529abd1ce",
     "sha256": "ba75005719b8e36941e717df8b0ae4ecd4a439c446a5891dbdc83c1a278d7e21"
-  },
-  {
-    "repo": "jongio/azd-extensions",
-    "commit": "7dbee487cc96ad8650ce4c9285972b68b82775dc",
-    "path": "docs/specs/azd-promote-schema-1.2-overhaul/spec.md",
-    "file": "sources/azd-extensions/docs/specs/azd-promote-schema-1.2-overhaul/spec.md",
-    "uri": "https://raw.githubusercontent.com/jongio/azd-extensions/7dbee487cc96ad8650ce4c9285972b68b82775dc/docs/specs/azd-promote-schema-1.2-overhaul/spec.md",
-    "blob": "2faa7b93c1d9de95c8d3c7c67242bbd2aebf8001",
-    "sha256": "6dc03622c4c3e7a6766647aa40ef9f8128b887f43b8f2e09e4bca60456ec9635"
-  },
-  {
-    "repo": "jongio/azd-extensions",
-    "commit": "7dbee487cc96ad8650ce4c9285972b68b82775dc",
-    "path": "schemas/v1.2/promote-schema.test.js",
-    "file": "sources/azd-extensions/schemas/v1.2/promote-schema.test.js.txt",
-    "uri": "https://raw.githubusercontent.com/jongio/azd-extensions/7dbee487cc96ad8650ce4c9285972b68b82775dc/schemas/v1.2/promote-schema.test.js",
-    "blob": "a45c4ba6e9728e51ea8e0a00548718c73c8b3ec7",
-    "sha256": "d9e0959b51af115636d11056b1f58c96ddd4071a21a122a7ec7cd6a1d21064a1"
   }
 ]
